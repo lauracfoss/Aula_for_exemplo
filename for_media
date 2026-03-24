@@ -1,0 +1,69 @@
+package exercicio_for;
+
+import java.text.DecimalFormat;
+import java.util.Scanner;
+
+// criar um programa que calcule a média com o tanto de valores x que a pessoa quiser 
+//e ao final informe qual o maior valor x que foi digitado)
+
+public class Media5_e_maiorvalor {
+
+	public static void main(String[] args) {
+		
+		Scanner s = new Scanner(System.in);
+		
+		// Formatar numeros decimais: Esse decimal format permite que mesmo aplicando uma variável inteira,
+		// o número no resultado vai sair com aquelas casas decimais atrás
+		
+		DecimalFormat df = new DecimalFormat ("##0.0");
+		
+		//Aqui será informado quantos valores serão colocados para calcular a média
+		//e por quanto será dividida a soma ao calcular a média
+		
+		System.out.println ("Informe a quantidade de notas/repetições:");
+		
+		//Declarar a variável "quant" = vai corresponder ao n° de valores x que a pessoa digitar
+		
+		int quant = s.nextInt();
+		
+		int soma = 0;
+		
+		// Integer.MIN_VALUE - vai botar o valor inicial muito menor q 0 ("infinito") e vai permitir
+		// que mesmo n°s inteiros negativos ainda assim sejam assumidos como o "maiorValor" digitado 
+		// até então
+		
+		int maiorValor = Integer.MIN_VALUE;
+		
+		// for (inicializa; compara/condição; incrementa/faz) - tem q ser nessa ordem
+		
+		for (int i = 1; i <= quant; i++) {
+			
+			System.out.println("Informe o n° de valores usados para calcular a média:" + i);
+			
+			// vai ler o valor q a pessoa escolher para calcular (quantidade)
+			
+			int valor = s.nextInt();
+			
+			// += - acumula esses valores e já faz a soma
+			
+			soma += valor;	// equivale a "v1 + v2 + v3 + v4 + ..."
+			
+			// permitir q informe o maior valor digitado pelo usuário
+			
+			if (valor > maiorValor) {
+				maiorValor = valor;
+			
+		}
+		
+		// Calcular a média total
+		
+		System.out.println("O valor da média é " + df.format (soma/quant));
+		
+		
+		
+		System.out.println ("O maior valor informado foi: " + maiorValor);
+		
+
+		
+			
+		}
